@@ -1,0 +1,57 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/LMS_DB
+    username: postgres  # changed as per Local DB
+    password: admin     # changed as per Local DB
+
+ # jpa:
+  #  properties:
+   #   hibernate:
+    #    default_schema: public
+
+app:
+  frontend:
+    url: http://localhost:4200
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    fetch-registry: true
+    register-with-eureka: true
+    enabled: true
+
+# configurations specific to SMTP email
+mail:
+  host: smtp.gmail.com
+  port: 587
+  username: info.numpyninja@gmail.com
+  password: zzpkpsxuoagmurzy
+  protocol: smtp
+  smtp:
+    auth: true
+    starttls:
+      enable: true
+    ssl:
+      trust: smtp.gmail.com
+
+security:
+  app:
+    jwtSecret: 5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437
+    jwtExpirationMs: 28800000        # 8 hours
+    jwtAcctActiveExpMs: 172800000    # 2 days
+    jwtForgotPasswordExpMs: 7200000  # 2 hours
+
+google:
+  calendar-id-lms: 42jsfha8fh5t0k9vem1gg8t7fc@group.calendar.google.com
+  credentials:
+    file: service_account/credentials.encrypted
+
+swagger:
+  url: http://localhost:1234/lms/
+
+logging:
+  level:
+    org.springframework.web.reactive.function.client: DEBUG	
+    reactor.netty.http.client: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
